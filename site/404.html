@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page introuvable – Valentine Brocante</title>
+<script>
+// /objet-7, /Objet-07... renvoient vers /objet-07/
+var m=location.pathname.match(/^(.*\/)objet-?0*(\d{1,2})\/?$/i);
+if(m&&+m[2]>0){var u=m[1]+"objet-"+("0"+m[2]).slice(-2)+"/";if(u!==location.pathname)location.replace(u);}
+</script>
+<link rel="stylesheet" href="/assets/style.css"></head>
+<body><main class="vide"><img src="/assets/ange.png" alt="" width="220"><h1>Cette page n'existe pas</h1><p>This page does not exist.</p><a class="bouton" href="/">Voir les trésors / See the treasures</a></main></body></html>
