@@ -1,0 +1,45 @@
+name: Publier le site
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: https://valentine-brocante.github.io/
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install pillow pillow-heif
+      - run: python outils/construire.py dist
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+      # GitHub échoue parfois au premier essai : on retente deux fois
+      - id: essai1
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+      - if: steps.essai1.outcome == 'failure'
+        run: sleep 20
+      - id: essai2
+        if: steps.essai1.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+      - if: steps.essai2.outcome == 'failure'
+        run: sleep 60
+      - id: essai3
+        if: steps.essai2.outcome == 'failure'
+        uses: actions/deploy-pages@v5
