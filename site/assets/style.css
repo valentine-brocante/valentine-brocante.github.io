@@ -1,0 +1,81 @@
+@font-face{font-family:Caslon;src:url(fonts/libre-caslon-display-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Sen;font-weight:400;src:url(fonts/sen-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Sen;font-weight:600;src:url(fonts/sen-600.woff2) format("woff2");font-display:swap}
+:root{--lin:#efebdf;--papier:#f8f5ec;--terre:#9a4a29;--terre-fonce:#7c3819;--olive:#565d33;--encre:#35271d;--ficelle:#c7ab8b;--clair:#f3e3d0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--lin);color:var(--encre);font:400 1.0625rem/1.6 Sen,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+h1,h2{font-family:Caslon,Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:var(--terre-fonce)}
+:focus-visible{outline:3px solid var(--olive);outline-offset:3px}
+.langues{display:flex;gap:.15rem}
+.langues button{font:600 .9rem Sen,sans-serif;color:var(--clair);background:none;border:0;border-bottom:2px solid transparent;min-width:44px;min-height:44px;cursor:pointer}
+.langues button[aria-pressed=true]{border-color:var(--clair)}
+.langues :focus-visible,.marque:focus-visible{outline-color:var(--clair)}
+
+/* Accueil : la gravure */
+.hero{position:relative;color:var(--clair);background:#9c4a29 url(banniere-mobile.jpg) right bottom/100% auto no-repeat;min-height:calc(79.8vw + 17rem);padding:.5rem 1.25rem;isolation:isolate}
+.hero::before{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:62vw;height:19vw;background:linear-gradient(#9c4a29,rgba(156,74,41,0))}
+.hero-top{display:flex;justify-content:flex-end}
+.hero h1{font-size:clamp(3.1rem,15vw,4.5rem);max-width:7em;margin-top:.5rem}
+.hero-texte p{max-width:21em;margin-top:1rem}
+.catalogue{display:grid;grid-template-columns:1fr 1fr;gap:2rem 1rem;padding:2rem 1.25rem 3rem;max-width:72rem;margin:auto}
+.carte{color:inherit;text-decoration:none;min-width:0}
+.cadre{position:relative}
+.cadre .photo{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#e3dccb;border-radius:4px}
+.photo.ange{object-fit:contain!important;padding:18%}
+.carte h2{font-size:1.3rem;margin-top:.7rem;overflow-wrap:anywhere}
+.carte-prix{font-weight:600;color:var(--terre-fonce);margin-top:.2rem}
+.badge{position:absolute;top:.75rem;left:.75rem;padding:.2rem .8rem;border-radius:3px;font-weight:600;color:#fff;background:var(--olive)}
+.badge.vendu{background:var(--terre-fonce)}
+.note{grid-column:1/-1;text-align:center;padding:3rem 1rem}
+
+/* Fiche */
+.bandeau{display:flex;justify-content:space-between;align-items:center;gap:.5rem;background:var(--terre);padding:.4rem .75rem .4rem 1rem}
+.marque{display:flex;align-items:center;gap:.6rem;min-height:44px;color:var(--clair);text-decoration:none;font:400 1.35rem/1 Caslon,Georgia,serif}
+.marque img{width:46px;height:auto}
+.galerie{position:relative}
+.piste{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:#e3dccb}
+.piste::-webkit-scrollbar{display:none}
+.piste .photo{flex:0 0 100%;width:100%;aspect-ratio:4/5;max-height:76vh;object-fit:cover;scroll-snap-align:center}
+.galerie .badge{font-size:1.2rem;top:1rem;left:1rem}
+.points{position:absolute;bottom:.2rem;left:0;right:0;display:flex;justify-content:center}
+.points button{width:32px;height:36px;border:0;background:none;padding:0;cursor:pointer}
+.points button::before{content:"";display:block;width:10px;height:10px;margin:auto;border-radius:50%;border:2px solid #fff;box-shadow:0 0 3px rgba(40,20,10,.6)}
+.points button[aria-current=true]::before{background:#fff}
+.details{padding:1.4rem 1.25rem 2.5rem;display:flex;flex-direction:column;align-items:flex-start;gap:1.1rem}
+.numero{color:var(--olive);font-weight:600;margin-bottom:-.9rem}
+.details h1{font-size:clamp(2.3rem,10vw,3.4rem);overflow-wrap:anywhere}
+/* l'étiquette de brocante, avec son œillet et sa ficelle */
+.etiquette{position:relative;margin-left:26px;background:var(--terre);color:#fff;font:400 2rem/1 Caslon,Georgia,serif;padding:.7rem 1.5rem .65rem 3.4rem;clip-path:polygon(1.4rem 0,100% 0,100% 100%,1.4rem 100%,0 70%,0 30%)}
+.etiquette::before{content:"";position:absolute;left:1.15rem;top:50%;width:13px;height:13px;margin-top:-6.5px;border-radius:50%;background:var(--lin);box-shadow:0 0 0 3px var(--ficelle)}
+.etiquette.barre span{text-decoration:line-through;text-decoration-thickness:2px}
+.avis{font-weight:600;color:var(--olive)}
+.texte{display:grid;gap:.7rem;max-width:38em}
+.histoire{border-left:3px solid var(--ficelle);padding-left:1.1rem;display:grid;gap:.5rem}
+.histoire h2{font-size:1.7rem;color:var(--terre-fonce)}
+.bouton{display:block;text-align:center;font:600 1.15rem/1.3 Sen,sans-serif;color:#fff;background:var(--olive);border:0;border-radius:6px;padding:1rem 1.8rem;text-decoration:none;cursor:pointer}
+.bouton:hover{background:#444a26}
+.agir{width:100%;display:grid;gap:.4rem;margin-top:.4rem}
+.lien{display:inline-block;padding:.6rem 0}
+.agir .lien{text-align:center}
+.infos{font-size:.97rem}
+.vide{display:flex;flex-direction:column;align-items:center;gap:1.1rem;text-align:center;padding:3.5rem 1.5rem 4rem;max-width:34rem;margin:auto}
+.vide h1{font-size:2.5rem}
+.vide img{max-width:65%;height:auto}
+footer{border-top:1px solid var(--ficelle);padding:1.4rem 1.25rem 2rem;text-align:center;font-size:.95rem}
+@media(max-width:699px){.etiquette{margin-left:0}}
+@media(min-width:700px){
+  .hero{background-image:url(banniere.jpg);background-size:cover;background-position:right center;min-height:clamp(22rem,37.5vw,36rem);padding:1rem 4vw;display:flex;flex-direction:column}
+  .hero::before{display:none}
+  .hero-texte{margin:auto 0;max-width:46%}
+  .hero h1{font-size:clamp(3.2rem,6.5vw,6rem)}
+  .catalogue{grid-template-columns:repeat(3,1fr);gap:3rem 2rem;padding-top:3rem}
+  .fiche{display:grid;grid-template-columns:1fr 1fr;max-width:72rem;margin:auto;padding:2.5rem 2rem;gap:2.5rem;align-items:start}
+  .fiche>.note{grid-column:1/-1}
+  .details{padding:0}
+  .etiquette{margin-left:0}
+  .agir{width:auto;min-width:20rem}
+}
+@media(min-width:1000px){.catalogue{grid-template-columns:repeat(4,1fr)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
