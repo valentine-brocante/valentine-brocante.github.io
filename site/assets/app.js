@@ -191,11 +191,46 @@ function rendre() {
 function charger(url) {
   return fetch(url, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r; });
 }
+// Après une modification, certains serveurs de Google donnent encore l'ancienne version
+// pendant quelques minutes : on lit trois copies, on garde la plus fréquente, et on
+// réessaie si l'objet scanné manque.
+var courant = null;
+function lireSheet() {
+  var u = C.csvUrl + (C.csvUrl.indexOf("?") < 0 ? "?" : "&") + "t=" + Date.now() + Math.random().toString(36).slice(2);
+  return charger(u).then(function (r) { return r.text(); }).then(function (t) { versObjets(t); return t; });
+}
+function afficher(t) {
+  if (t === courant) return;
+  courant = t; objets = versObjets(t); erreur = false; garder("objets", t); rendre();
+}
+function laPlusFrequente(copies) {
+  var n = {}, mieux = copies[0];
+  copies.forEach(function (t) { n[t] = (n[t] || 0) + 1; });
+  function taille(t) { return Object.keys(versObjets(t)).length; }
+  copies.forEach(function (t) { if (n[t] > n[mieux] || (n[t] === n[mieux] && taille(t) > taille(mieux))) mieux = t; });
+  return mieux;
+}
+function reessayer(reste) {
+  var num = document.body.dataset.num;
+  if (page !== "objet" || !reste || (objets && objets[num])) return;
+  setTimeout(function () {
+    lireSheet().then(function (t) { if (versObjets(t)[num]) afficher(t); }).catch(function () {}).then(function () { reessayer(reste - 1); });
+  }, 2500);
+}
 rendre();
-Promise.all([
-  charger(root + "photos/index.json").then(function (r) { return r.json(); }).catch(function () { return {}; }),
-  !C.csvUrl ? Promise.resolve({}) :
-    charger(C.csvUrl).then(function (r) { return r.text(); }).then(function (t) { var o = versObjets(t); garder("objets", t); return o; })
-      .catch(function (e) { var t = lire("objets"); if (t) return versObjets(t); throw e; })
-]).then(function (r) { photos = r[0]; objets = r[1]; rendre(); }).catch(function () { erreur = true; rendre(); });
+charger(root + "photos/index.json").then(function (r) { return r.json(); }).catch(function () { return {}; }).then(function (ph) {
+  photos = ph;
+  if (!C.csvUrl) { objets = {}; return rendre(); }
+  var copies = [], lectures = [1, 2, 3].map(function () {
+    return lireSheet().then(function (t) { copies.push(t); if (copies.length === 1) afficher(t); }).catch(function () {});
+  });
+  return Promise.all(lectures).then(function () {
+    if (copies.length) afficher(laPlusFrequente(copies));
+    else {
+      var t = lire("objets");
+      if (t) afficher(t); else { erreur = true; rendre(); }
+    }
+    reessayer(4);
+  });
+});
 })();
